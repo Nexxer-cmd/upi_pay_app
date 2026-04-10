@@ -18,7 +18,7 @@ class _ReceiveScreenState extends State<ReceiveScreen> {
   final _amountController = TextEditingController();
 
   String get _upiUri {
-    final base = 'upi://pay?pa=${AppConstants.mockUserVpa}&pn=${AppConstants.mockUserName}&cu=INR';
+    const base = 'upi://pay?pa=${AppConstants.mockUserVpa}&pn=${AppConstants.mockUserName}&cu=INR';
     final amount = _amountController.text.trim();
     if (amount.isNotEmpty) {
       return '$base&am=$amount';
@@ -60,7 +60,7 @@ class _ReceiveScreenState extends State<ReceiveScreen> {
                     border: Border.all(color: AppColors.border),
                     boxShadow: [
                       BoxShadow(
-                        color: AppColors.accent1.withOpacity(0.08),
+                        color: AppColors.accent1.withValues(alpha: 0.08),
                         blurRadius: 40,
                         offset: const Offset(0, 12),
                       ),
@@ -117,7 +117,7 @@ class _ReceiveScreenState extends State<ReceiveScreen> {
                           decoration: InputDecoration(
                             hintText: 'Enter amount (optional)',
                             prefixText: '₹ ',
-                            hintStyle: TextStyle(
+                            hintStyle: const TextStyle(
                               color: AppColors.textHint,
                               fontSize: 14,
                             ),
@@ -171,9 +171,9 @@ class _ReceiveScreenState extends State<ReceiveScreen> {
             width: 56,
             height: 56,
             decoration: BoxDecoration(
-              color: AppColors.accent1.withOpacity(0.12),
+              color: AppColors.accent1.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: AppColors.accent1.withOpacity(0.2)),
+              border: Border.all(color: AppColors.accent1.withValues(alpha: 0.2)),
             ),
             child: Icon(icon, color: AppColors.accent1, size: 24),
           ),

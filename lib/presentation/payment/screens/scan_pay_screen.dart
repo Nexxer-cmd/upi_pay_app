@@ -47,7 +47,7 @@ class ScanPayScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(24),
                       border: Border.all(
-                        color: AppColors.accent1.withOpacity(0.5),
+                        color: AppColors.accent1.withValues(alpha: 0.5),
                         width: 2,
                       ),
                     ),

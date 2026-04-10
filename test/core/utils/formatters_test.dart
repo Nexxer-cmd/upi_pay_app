@@ -36,14 +36,14 @@ void main() {
 
     group('Transaction ID', () {
       test('truncates long transaction IDs', () {
-        final longId = 'TXN1234567890ABCDEFGHIJ';
+        const longId = 'TXN1234567890ABCDEFGHIJ';
         final result = Formatters.formatTxnId(longId);
         expect(result.length, lessThan(longId.length + 5));
         expect(result, contains('...'));
       });
 
       test('short IDs remain unchanged', () {
-        final shortId = 'TXN123';
+        const shortId = 'TXN123';
         final result = Formatters.formatTxnId(shortId);
         expect(result, shortId);
       });

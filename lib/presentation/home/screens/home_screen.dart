@@ -1,4 +1,3 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -147,7 +146,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
           // Glassmorphism fallback — semi-transparent card
-          color: const Color(0xFF1E1E2E).withOpacity(0.85),
+          color: const Color(0xFF1E1E2E).withValues(alpha: 0.85),
           gradient: AppColors.cardGradient,
           borderRadius: BorderRadius.circular(24),
           border: Border.all(
@@ -155,7 +154,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ),
           boxShadow: [
             BoxShadow(
-              color: AppColors.accent1.withOpacity(0.08),
+              color: AppColors.accent1.withValues(alpha: 0.08),
               blurRadius: 40,
               offset: const Offset(0, 12),
             ),
@@ -265,10 +264,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             width: 64,
             height: 64,
             decoration: BoxDecoration(
-              color: action.color.withOpacity(0.12),
+              color: action.color.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                color: action.color.withOpacity(0.2),
+                color: action.color.withValues(alpha: 0.2),
               ),
             ),
             child: Icon(action.icon, color: action.color, size: 28),
@@ -360,7 +359,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         decoration: BoxDecoration(
           color: AppColors.bgCard,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.border.withOpacity(0.5)),
+          border: Border.all(color: AppColors.border.withValues(alpha: 0.5)),
         ),
         child: Row(
           children: [
@@ -374,7 +373,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     : isCredit
                         ? AppColors.success
                         : AppColors.accent1)
-                    .withOpacity(0.12),
+                    .withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Center(
@@ -435,7 +434,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                     decoration: BoxDecoration(
                       color: (isFailed ? AppColors.danger : AppColors.warning)
-                          .withOpacity(0.1),
+                          .withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
@@ -459,14 +458,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   // ─── Bill Payments ─────────────────────────────────────────
   Widget _buildBillPayments() {
     final bills = [
-      _BillItem(Icons.electrical_services_rounded, AppStrings.electricity,
+      const _BillItem(Icons.electrical_services_rounded, AppStrings.electricity,
           AppColors.warning),
-      _BillItem(Icons.phone_android_rounded, AppStrings.mobile, AppColors.accent1),
-      _BillItem(Icons.tv_rounded, AppStrings.dth, AppColors.info),
-      _BillItem(Icons.water_drop_rounded, AppStrings.water, AppColors.accent2),
-      _BillItem(Icons.local_fire_department_rounded, AppStrings.gas,
+      const _BillItem(Icons.phone_android_rounded, AppStrings.mobile, AppColors.accent1),
+      const _BillItem(Icons.tv_rounded, AppStrings.dth, AppColors.info),
+      const _BillItem(Icons.water_drop_rounded, AppStrings.water, AppColors.accent2),
+      const _BillItem(Icons.local_fire_department_rounded, AppStrings.gas,
           AppColors.danger),
-      _BillItem(Icons.wifi_rounded, AppStrings.broadband, AppColors.accent1),
+      const _BillItem(Icons.wifi_rounded, AppStrings.broadband, AppColors.accent1),
     ];
 
     return Column(
@@ -490,7 +489,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               decoration: BoxDecoration(
                 color: AppColors.bgCard,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: AppColors.border.withOpacity(0.5)),
+                border: Border.all(color: AppColors.border.withValues(alpha: 0.5)),
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -499,7 +498,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     width: 44,
                     height: 44,
                     decoration: BoxDecoration(
-                      color: bills[i].color.withOpacity(0.12),
+                      color: bills[i].color.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: Icon(bills[i].icon, color: bills[i].color, size: 22),
@@ -584,7 +583,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       decoration: BoxDecoration(
         color: AppColors.bgCard,
         border: Border(
-          top: BorderSide(color: AppColors.border.withOpacity(0.5)),
+          top: BorderSide(color: AppColors.border.withValues(alpha: 0.5)),
         ),
       ),
       child: BottomNavigationBar(

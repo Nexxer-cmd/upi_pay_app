@@ -127,7 +127,7 @@ class WalletScreen extends ConsumerWidget {
                     ),
                     decoration: BoxDecoration(
                       color: walletState.isLoading
-                          ? AppColors.bgCard.withOpacity(0.5)
+                          ? AppColors.bgCard.withValues(alpha: 0.5)
                           : AppColors.bgCard,
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(color: AppColors.border),
@@ -163,7 +163,7 @@ class WalletScreen extends ConsumerWidget {
                         width: 40,
                         height: 40,
                         decoration: BoxDecoration(
-                          color: AppColors.accent1.withOpacity(0.12),
+                          color: AppColors.accent1.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: const Icon(Icons.account_balance,
@@ -218,7 +218,7 @@ class WalletScreen extends ConsumerWidget {
           controller: controller,
           keyboardType: TextInputType.number,
           style: Theme.of(context).textTheme.titleMedium,
-          decoration: InputDecoration(
+          decoration: const InputDecoration(
             prefixText: '₹ ',
             hintText: 'Enter amount',
             hintStyle: TextStyle(color: AppColors.textHint),

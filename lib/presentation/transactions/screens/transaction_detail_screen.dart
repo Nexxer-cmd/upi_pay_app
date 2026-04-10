@@ -74,7 +74,7 @@ class TransactionDetailScreen extends ConsumerWidget {
               height: 80,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: statusColor.withOpacity(0.12),
+                color: statusColor.withValues(alpha: 0.12),
               ),
               child: Icon(statusIcon, color: statusColor, size: 40),
             ),
@@ -160,7 +160,7 @@ class TransactionDetailScreen extends ConsumerWidget {
                 label: const Text(AppStrings.raiseDispute),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.danger,
-                  side: BorderSide(color: AppColors.danger.withOpacity(0.3)),
+                  side: BorderSide(color: AppColors.danger.withValues(alpha: 0.3)),
                 ),
               ),
             ),

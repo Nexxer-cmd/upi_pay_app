@@ -61,9 +61,9 @@ class AppColors {
   static const Color borderFocus = Color(0xFF7C6EF5);
 
   // ─── Glassmorphism ─────────────────────────────────────────
-  static Color glassWhite = Colors.white.withOpacity(0.05);
-  static Color glassBorder = Colors.white.withOpacity(0.1);
-  static Color glassOverlay = Colors.white.withOpacity(0.02);
+  static Color glassWhite = Colors.white.withValues(alpha: 0.05);
+  static Color glassBorder = Colors.white.withValues(alpha: 0.1);
+  static Color glassOverlay = Colors.white.withValues(alpha: 0.02);
 
   // ─── Light Mode (alternate) ────────────────────────────────
   static const Color lightBg = Color(0xFFF5F5FA);

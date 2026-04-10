@@ -234,9 +234,9 @@ class _UpiPinScreenState extends ConsumerState<UpiPinScreen> {
                 margin: const EdgeInsets.symmetric(horizontal: 24),
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: AppColors.danger.withOpacity(0.1),
+                  color: AppColors.danger.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppColors.danger.withOpacity(0.3)),
+                  border: Border.all(color: AppColors.danger.withValues(alpha: 0.3)),
                 ),
                 child: Column(
                   children: [
@@ -307,19 +307,19 @@ class _UpiPinScreenState extends ConsumerState<UpiPinScreen> {
               margin: const EdgeInsets.symmetric(horizontal: 24),
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
-                color: AppColors.accent2.withOpacity(0.1),
+                color: AppColors.accent2.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(Icons.shield_rounded, size: 14,
-                      color: AppColors.accent2.withOpacity(0.8)),
+                      color: AppColors.accent2.withValues(alpha: 0.8)),
                   const SizedBox(width: 6),
                   Text(
                     'Secured by UPI • Screenshots blocked',
                     style: TextStyle(
-                      color: AppColors.accent2.withOpacity(0.7),
+                      color: AppColors.accent2.withValues(alpha: 0.7),
                       fontSize: 11,
                     ),
                   ),
@@ -333,13 +333,13 @@ class _UpiPinScreenState extends ConsumerState<UpiPinScreen> {
               margin: const EdgeInsets.symmetric(horizontal: 24),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
-                color: AppColors.accent1.withOpacity(0.1),
+                color: AppColors.accent1.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Text(
                 '🧪 Test PIN: $_correctPin',
                 style: TextStyle(
-                  color: AppColors.accent1.withOpacity(0.7),
+                  color: AppColors.accent1.withValues(alpha: 0.7),
                   fontSize: 12,
                 ),
               ),

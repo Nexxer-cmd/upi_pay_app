@@ -37,7 +37,7 @@ class WalletRepositoryImpl implements WalletRepository {
       return Right(wallet);
     } catch (e) {
       if (e.toString().contains('Insufficient')) {
-        return Left(const PaymentFailure(
+        return const Left(PaymentFailure(
           message: 'Insufficient wallet balance',
           code: 'INSUFFICIENT_WALLET',
         ));

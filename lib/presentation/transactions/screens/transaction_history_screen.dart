@@ -10,7 +10,6 @@ import 'package:upi_pay_app/domain/entities/transaction_entity.dart';
 import 'package:upi_pay_app/presentation/common/widgets/shimmer_widget.dart';
 import 'package:upi_pay_app/providers/transaction_provider.dart';
 
-/// Transaction history screen — wired to providers with pagination.
 class TransactionHistoryScreen extends ConsumerStatefulWidget {
   const TransactionHistoryScreen({super.key});
 
@@ -27,7 +26,6 @@ class _TransactionHistoryScreenState
   @override
   void initState() {
     super.initState();
-    // Set up infinite scroll listener
     _scrollController.addListener(() {
       if (_scrollController.position.pixels >=
           _scrollController.position.maxScrollExtent - 200) {
@@ -59,7 +57,6 @@ class _TransactionHistoryScreenState
       ),
       body: Column(
         children: [
-          // Search bar
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: TextField(
@@ -68,7 +65,7 @@ class _TransactionHistoryScreenState
               decoration: InputDecoration(
                 hintText: AppStrings.searchHint,
                 prefixIcon:
-                    const Icon(Icons.search, color: AppColors.textTertiary),
+                const Icon(Icons.search, color: AppColors.textTertiary),
                 suffixIcon: IconButton(
                   icon: const Icon(Icons.tune_rounded,
                       color: AppColors.textTertiary),
@@ -82,7 +79,6 @@ class _TransactionHistoryScreenState
           ),
           const SizedBox(height: 12),
 
-          // Filter chips
           SizedBox(
             height: 40,
             child: ListView(
@@ -99,92 +95,90 @@ class _TransactionHistoryScreenState
           ),
           const SizedBox(height: 12),
 
-          // Transaction list
           Expanded(
             child: txnState.isLoading && txnState.transactions.isEmpty
                 ? Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: ShimmerWidget.transactionList(count: 8),
-                  )
+              padding: const EdgeInsets.all(20),
+              child: ShimmerWidget.transactionList(count: 8),
+            )
                 : txnState.transactions.isEmpty
-                    ? Center(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(Icons.receipt_long_rounded,
-                                size: 64, color: AppColors.textTertiary),
-                            const SizedBox(height: 16),
-                            Text(
-                              AppStrings.noTransactions,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyLarge
-                                  ?.copyWith(
-                                    color: AppColors.textTertiary,
-                                  ),
-                            ),
-                          ],
-                        ),
-                      )
-                    : RefreshIndicator(
-                        onRefresh: () async {
-                          ref
-                              .read(transactionProvider.notifier)
-                              .loadTransactions(refresh: true);
-                        },
-                        child: ListView.builder(
-                          controller: _scrollController,
-                          padding: const EdgeInsets.symmetric(horizontal: 20),
-                          itemCount: txnState.transactions.length +
-                              (txnState.hasMore ? 1 : 0),
-                          itemBuilder: (_, index) {
-                            if (index == txnState.transactions.length) {
-                              return const Padding(
-                                padding: EdgeInsets.all(16),
-                                child: Center(
-                                  child: CircularProgressIndicator(
-                                    color: AppColors.accent1,
-                                    strokeWidth: 2,
-                                  ),
-                                ),
-                              );
-                            }
-
-                            final txn = txnState.transactions[index];
-
-                            // Show date header for first item or date change
-                            Widget? dateHeader;
-                            final txnDate =
-                                Formatters.formatRelativeDate(txn.timestamp);
-                            if (index == 0 ||
-                                Formatters.formatRelativeDate(txnState
-                                        .transactions[index - 1].timestamp) !=
-                                    txnDate) {
-                              dateHeader = Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 12),
-                                child: Text(
-                                  txnDate,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .labelMedium
-                                      ?.copyWith(
-                                          color: AppColors.textTertiary,
-                                          fontWeight: FontWeight.w600),
-                                ),
-                              );
-                            }
-
-                            return Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                if (dateHeader != null) dateHeader,
-                                _buildTxnItem(txn),
-                              ],
-                            );
-                          },
+                ? Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.receipt_long_rounded,
+                      size: 64, color: AppColors.textTertiary),
+                  const SizedBox(height: 16),
+                  Text(
+                    AppStrings.noTransactions,
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodyLarge
+                        ?.copyWith(
+                      color: AppColors.textTertiary,
+                    ),
+                  ),
+                ],
+              ),
+            )
+                : RefreshIndicator(
+              onRefresh: () async {
+                ref
+                    .read(transactionProvider.notifier)
+                    .loadTransactions(refresh: true);
+              },
+              child: ListView.builder(
+                controller: _scrollController,
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                itemCount: txnState.transactions.length +
+                    (txnState.hasMore ? 1 : 0),
+                itemBuilder: (_, index) {
+                  if (index == txnState.transactions.length) {
+                    return const Padding(
+                      padding: EdgeInsets.all(16),
+                      child: Center(
+                        child: CircularProgressIndicator(
+                          color: AppColors.accent1,
+                          strokeWidth: 2,
                         ),
                       ),
+                    );
+                  }
+
+                  final txn = txnState.transactions[index];
+
+                  Widget? dateHeader;
+                  final txnDate =
+                  Formatters.formatRelativeDate(txn.timestamp);
+                  if (index == 0 ||
+                      Formatters.formatRelativeDate(txnState
+                          .transactions[index - 1].timestamp) !=
+                          txnDate) {
+                    dateHeader = Padding(
+                      padding:
+                      const EdgeInsets.symmetric(vertical: 12),
+                      child: Text(
+                        txnDate,
+                        style: Theme.of(context)
+                            .textTheme
+                            .labelMedium
+                            ?.copyWith(
+                            color: AppColors.textTertiary,
+                            fontWeight: FontWeight.w600),
+                      ),
+                    );
+                  }
+
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (dateHeader != null) dateHeader,
+                      _buildTxnItem(txn),
+                    ],
+                  );
+                },
+              ),
+            ),
           ),
         ],
       ),
@@ -236,7 +230,7 @@ class _TransactionHistoryScreenState
         decoration: BoxDecoration(
           color: AppColors.bgCard,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.border.withOpacity(0.5)),
+          border: Border.all(color: AppColors.border.withValues(alpha: 0.5)),
         ),
         child: Row(
           children: [
@@ -245,28 +239,28 @@ class _TransactionHistoryScreenState
               height: 44,
               decoration: BoxDecoration(
                 color: (isFailed
-                        ? AppColors.danger
-                        : isCredit
-                            ? AppColors.success
-                            : AppColors.accent1)
-                    .withOpacity(0.12),
+                    ? AppColors.danger
+                    : isCredit
+                    ? AppColors.success
+                    : AppColors.accent1)
+                    .withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Center(
                 child: Text(
                   isCredit
                       ? txn.senderName.isNotEmpty
-                          ? txn.senderName[0]
-                          : '?'
+                      ? txn.senderName[0]
+                      : '?'
                       : txn.receiverName.isNotEmpty
-                          ? txn.receiverName[0]
-                          : '?',
+                      ? txn.receiverName[0]
+                      : '?',
                   style: TextStyle(
                     color: isFailed
                         ? AppColors.danger
                         : isCredit
-                            ? AppColors.success
-                            : AppColors.accent1,
+                        ? AppColors.success
+                        : AppColors.accent1,
                     fontWeight: FontWeight.w700,
                     fontSize: 18,
                   ),
@@ -285,7 +279,7 @@ class _TransactionHistoryScreenState
                   Text(
                     Formatters.formatTime(txn.timestamp),
                     style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: AppColors.textTertiary),
+                        color: AppColors.textTertiary),
                   ),
                 ],
               ),
@@ -296,21 +290,21 @@ class _TransactionHistoryScreenState
                 Text(
                   '${isCredit ? "+" : "-"}${Formatters.formatCurrency(txn.amount)}',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: isFailed
-                            ? AppColors.danger
-                            : isCredit
-                                ? AppColors.success
-                                : AppColors.textPrimary,
-                        fontWeight: FontWeight.w600),
+                      color: isFailed
+                          ? AppColors.danger
+                          : isCredit
+                          ? AppColors.success
+                          : AppColors.textPrimary,
+                      fontWeight: FontWeight.w600),
                 ),
                 if (isFailed || isPending) ...[
                   const SizedBox(height: 4),
                   Container(
                     padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                    const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                     decoration: BoxDecoration(
                       color: (isFailed ? AppColors.danger : AppColors.warning)
-                          .withOpacity(0.1),
+                          .withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
@@ -331,6 +325,7 @@ class _TransactionHistoryScreenState
     );
   }
 
+  // ✅ FIXED HERE ONLY
   void _showFilterSheet() {
     showModalBottomSheet(
       context: context,
@@ -340,38 +335,41 @@ class _TransactionHistoryScreenState
       ),
       builder: (context) {
         final currentFilter = ref.read(transactionProvider).filter;
+
         return Padding(
           padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(AppStrings.filterBy,
-                  style: Theme.of(context).textTheme.titleLarge),
-              const SizedBox(height: 20),
-              ...[
-                {'label': 'All Transactions', 'value': 'all'},
-                {'label': 'Sent (Debits)', 'value': 'sent'},
-                {'label': 'Received (Credits)', 'value': 'received'},
-                {'label': 'Failed', 'value': 'failed'},
-              ].map(
-                (f) => ListTile(
-                  title: Text(f['label']!),
-                  leading: Radio<String>(
-                    value: f['value']!,
-                    groupValue: currentFilter,
-                    onChanged: (v) {
-                      ref
-                          .read(transactionProvider.notifier)
-                          .setFilter(v!);
-                      Navigator.pop(context);
-                    },
-                    activeColor: AppColors.accent1,
+          child: RadioGroup<String>(
+            groupValue: currentFilter,
+            onChanged: (v) {
+              ref.read(transactionProvider.notifier).setFilter(v!);
+              Navigator.pop(context);
+            },
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(AppStrings.filterBy,
+                    style: Theme.of(context).textTheme.titleLarge),
+                const SizedBox(height: 20),
+
+                ...[
+                  {'label': 'All Transactions', 'value': 'all'},
+                  {'label': 'Sent (Debits)', 'value': 'sent'},
+                  {'label': 'Received (Credits)', 'value': 'received'},
+                  {'label': 'Failed', 'value': 'failed'},
+                ].map(
+                      (f) => ListTile(
+                    title: Text(f['label']!),
+                    leading: Radio<String>(
+                      value: f['value']!,
+                      activeColor: AppColors.accent1,
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 12),
-            ],
+
+                const SizedBox(height: 12),
+              ],
+            ),
           ),
         );
       },

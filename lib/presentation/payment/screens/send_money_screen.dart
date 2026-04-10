@@ -205,7 +205,7 @@ class _SendMoneyScreenState extends State<SendMoneyScreen>
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: AppColors.textSecondary,
                     ),
-                    decoration: InputDecoration(
+                    decoration: const InputDecoration(
                       hintText: AppStrings.addNote,
                       counterText: '',
                       border: InputBorder.none,

@@ -216,11 +216,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                                   letterSpacing: 2.0,
                                   fontWeight: FontWeight.w600,
                                 ),
-                                decoration: InputDecoration(
+                                decoration: const InputDecoration(
                                   hintText: AppStrings.phoneHint,
                                   counterText: '',
                                   border: InputBorder.none,
-                                  contentPadding: const EdgeInsets.symmetric(
+                                  contentPadding: EdgeInsets.symmetric(
                                     horizontal: 16, vertical: 18),
                                   filled: false,
                                 ),

@@ -91,15 +91,15 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 3),
                           decoration: BoxDecoration(
-                            color: AppColors.success.withOpacity(0.1),
+                            color: AppColors.success.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(6),
                           ),
-                          child: Row(
+                          child: const Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Icon(Icons.verified,
                                   size: 12, color: AppColors.success),
-                              const SizedBox(width: 4),
+                              SizedBox(width: 4),
                               Text(
                                 'KYC ${AppStrings.verified}',
                                 style: TextStyle(
@@ -198,7 +198,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 label: const Text(AppStrings.logout),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.danger,
-                  side: BorderSide(color: AppColors.danger.withOpacity(0.3)),
+                  side: BorderSide(color: AppColors.danger.withValues(alpha: 0.3)),
                 ),
               ),
             ),
@@ -246,7 +246,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         width: 40,
         height: 40,
         decoration: BoxDecoration(
-          color: color.withOpacity(0.12),
+          color: color.withValues(alpha: 0.12),
           borderRadius: BorderRadius.circular(12),
         ),
         child: Icon(icon, color: color, size: 20),
@@ -271,7 +271,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           HapticFeedback.lightImpact();
           onChanged(v);
         },
-        activeColor: AppColors.accent1,
+        activeThumbColor: AppColors.accent1,
+        activeTrackColor: AppColors.accent1.withValues(alpha: 0.5),
       ),
     );
   }
