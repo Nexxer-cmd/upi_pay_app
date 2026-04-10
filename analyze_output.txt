@@ -1,0 +1,83 @@
+﻿Analyzing upi_pay_app...                                        
+
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\core\constants\app_colors.dart:64:42 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\core\constants\app_colors.dart:65:43 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\core\constants\app_colors.dart:66:44 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\core\theme\app_theme.dart:143:33 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\auth\screens\login_screen.dart:123:57 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\presentation\auth\screens\login_screen.dart:154:41 - prefer_const_constructors
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\auth\screens\login_screen.dart:225:38 - deprecated_member_use
+   info - 'RawKeyEvent' is deprecated and shouldn't be used. Use KeyEvent instead. This feature was deprecated after v3.18.0-2.0.pre - lib\presentation\auth\screens\otp_screen.dart:106:31 - deprecated_member_use
+   info - 'RawKeyDownEvent' is deprecated and shouldn't be used. Use KeyDownEvent instead. This feature was deprecated after v3.18.0-2.0.pre - lib\presentation\auth\screens\otp_screen.dart:107:18 - deprecated_member_use
+   info - 'RawKeyboardListener' is deprecated and shouldn't be used. Use KeyboardListener instead. This feature was deprecated after v3.18.0-2.0.pre - lib\presentation\auth\screens\otp_screen.dart:190:30 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\auth\screens\otp_screen.dart:297:48 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\auth\screens\otp_screen.dart:300:50 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\auth\screens\otp_screen.dart:306:50 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\auth\screens\splash_screen.dart:85:56 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\auth\screens\splash_screen.dart:112:58 - deprecated_member_use
+   info - The import of 'dart:ui' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart' - lib\presentation\home\screens\home_screen.dart:1:8 - unnecessary_import
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\home\screens\home_screen.dart:137:40 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\presentation\home\screens\home_screen.dart:184:39 - prefer_const_constructors
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\home\screens\home_screen.dart:247:35 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\home\screens\home_screen.dart:250:37 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\home\screens\home_screen.dart:315:54 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\home\screens\home_screen.dart:325:22 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\home\screens\home_screen.dart:379:47 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\presentation\home\screens\home_screen.dart:403:7 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\presentation\home\screens\home_screen.dart:405:7 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\presentation\home\screens\home_screen.dart:406:7 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\presentation\home\screens\home_screen.dart:407:7 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\presentation\home\screens\home_screen.dart:408:7 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\presentation\home\screens\home_screen.dart:410:7 - prefer_const_constructors
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\home\screens\home_screen.dart:434:60 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\home\screens\home_screen.dart:443:45 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\home\screens\home_screen.dart:528:51 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\payment\screens\payment_result_screen.dart:122:47 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\payment\screens\payment_result_screen.dart:124:66 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\payment\screens\payment_result_screen.dart:149:48 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\presentation\payment\screens\payment_result_screen.dart:152:28 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\presentation\payment\screens\payment_result_screen.dart:153:33 - prefer_const_literals_to_create_immutables
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\payment\screens\payment_result_screen.dart:224:29 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\payment\screens\payment_result_screen.dart:225:48 - deprecated_member_use
+   info - Use 'const' for final variables initialized to a constant value - lib\presentation\payment\screens\receive_screen.dart:21:5 - prefer_const_declarations
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\payment\screens\receive_screen.dart:63:50 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\presentation\payment\screens\receive_screen.dart:120:40 - prefer_const_constructors
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\payment\screens\receive_screen.dart:174:40 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\payment\screens\receive_screen.dart:176:59 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\payment\screens\scan_pay_screen.dart:50:50 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\presentation\payment\screens\send_money_screen.dart:208:33 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\presentation\payment\screens\send_money_screen.dart:212:34 - prefer_const_constructors
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\payment\screens\upi_pin_screen.dart:199:43 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\payment\screens\upi_pin_screen.dart:201:62 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\payment\screens\upi_pin_screen.dart:272:42 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\payment\screens\upi_pin_screen.dart:278:44 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\profile\screens\profile_screen.dart:81:54 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\presentation\profile\screens\profile_screen.dart:84:34 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\presentation\profile\screens\profile_screen.dart:86:39 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\presentation\profile\screens\profile_screen.dart:87:31 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\presentation\profile\screens\profile_screen.dart:90:31 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\presentation\profile\screens\profile_screen.dart:92:40 - prefer_const_constructors
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\profile\screens\profile_screen.dart:185:60 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\profile\screens\profile_screen.dart:230:24 - deprecated_member_use
+   info - 'activeColor' is deprecated and shouldn't be used. Use activeThumbColor or activeTrackColor instead. This feature was deprecated after v3.31.0-2.0.pre - lib\presentation\profile\screens\profile_screen.dart:253:9 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\transactions\screens\transaction_detail_screen.dart:42:24 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\transactions\screens\transaction_detail_screen.dart:110:66 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\presentation\transactions\screens\transaction_history_screen.dart:132:25 - prefer_const_constructors
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\transactions\screens\transaction_history_screen.dart:226:54 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\transactions\screens\transaction_history_screen.dart:239:22 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\transactions\screens\transaction_history_screen.dart:296:28 - deprecated_member_use
+   info - 'groupValue' is deprecated and shouldn't be used. Use a RadioGroup ancestor to manage group value instead. This feature was deprecated after v3.32.0-0.0.pre - lib\presentation\transactions\screens\transaction_history_screen.dart:346:21 - deprecated_member_use
+   info - 'onChanged' is deprecated and shouldn't be used. Use RadioGroup to handle value change instead. This feature was deprecated after v3.32.0-0.0.pre - lib\presentation\transactions\screens\transaction_history_screen.dart:347:21 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\wallet\screens\wallet_screen.dart:137:52 - deprecated_member_use
+warning - Unused import: 'package:flutter/material.dart' - test\widget_test.dart:1:8 - unused_import
+warning - Unused import: 'package:upi_pay_app/main.dart' - test\widget_test.dart:3:8 - unused_import
+
+flutter : 71 issues found. (ran in 11.4s)
+At line:1 char:41
++ $env:PATH = "C:\flutter\bin;$env:PATH"; flutter analyze 2>&1 | 
+Out-Fi ...
++                                         ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (71 issues found. (ran in 
+    11.4s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
